@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink-950;
+  }
+  body {
+    @apply bg-ink-950 text-slate-200 antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+  ::selection {
+    @apply bg-accent-600/40 text-white;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-700;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-700/80 bg-ink-900/70 backdrop-blur;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent-600
+           px-4 py-2.5 text-sm font-semibold text-white shadow-glow
+           transition-all hover:bg-accent-500 active:scale-[0.98]
+           disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-accent-600;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-ink-600
+           bg-ink-800 px-4 py-2.5 text-sm font-semibold text-slate-200
+           transition-all hover:border-accent-700 hover:text-white active:scale-[0.98]
+           disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-900 px-4 py-3 text-sm text-slate-100
+           placeholder:text-slate-500 outline-none transition-colors
+           focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-ink-600 bg-ink-800
+           px-2.5 py-1 text-xs font-medium text-slate-300;
+  }
+}

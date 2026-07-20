@@ -1,0 +1,26 @@
+# Model weights
+*.pt
+*.onnx
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node
+node_modules/
+dist/
+
+# Environment variables
+.env
+
+# Generated files
+backend/storage/
+engine/output/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+# Core CV / ML
+ultralytics>=8.1.0        # YOLOv8 detector
+supervision>=0.20.0       # ByteTrack implementation + drawing utils
+opencv-python-headless>=4.9.0
+numpy>=1.24.0
+
+# Utility
+tqdm>=4.66.0

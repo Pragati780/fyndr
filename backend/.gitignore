@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+storage/uploads/*
+storage/crops/*
+storage/index/*
+storage/debug/*
+storage/db/*
+!storage/uploads/.gitkeep
+!storage/crops/.gitkeep
+!storage/index/.gitkeep
+!storage/debug/.gitkeep
+!storage/db/.gitkeep
