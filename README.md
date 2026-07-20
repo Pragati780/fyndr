@@ -47,7 +47,7 @@ The system is split into three independent layers so each can evolve on its own:
 
 ## Architecture
 
-![alt text](image.png)
+![alt text](architecture.png)
 
 **Inside the engine**, indexing and querying are deliberately kept apart:
 
