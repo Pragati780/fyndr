@@ -1,41 +1,12 @@
 <div align="center">
 
-# Fyndr — Find Any Vehicle in Any Video, Instantly
+# Fyndr — Point. Search. Found.
 
 ### A structured, natural-language retrieval system for video — not a detection demo.
 
 Query a video the way you'd query a database. Get back precise, timestamped occurrences of the vehicle you're looking for — with confidence scores and a representative frame — instead of raw bounding boxes and manual scrubbing.
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![YOLOv8](https://img.shields.io/badge/YOLOv8-Ultralytics-00FFFF?logo=yolo&logoColor=black)](https://github.com/ultralytics/ultralytics)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey)](#license)
-
-If this is useful to you, a star helps others find it too. ⚡
-
 </div>
-
----
-
-## Contents
-
-- [Why I built this](#why-i-built-this)
-- [What it actually does](#what-it-actually-does)
-- [Key features](#key-features)
-- [Architecture](#architecture)
-- [Tech stack](#tech-stack)
-- [Project structure](#project-structure)
-- [Getting started](#getting-started)
-- [Usage walkthrough](#usage-walkthrough)
-- [API reference](#api-reference)
-- [Configuration](#configuration)
-- [Engineering notes](#engineering-notes)
-- [Extending the system](#extending-the-system)
-- [Roadmap](#roadmap)
-- [License](#license)
 
 ---
 
@@ -45,20 +16,10 @@ Locating a specific vehicle in raw footage is still a manual, frame-by-frame tas
 
 This project treats video the way a search engine treats a document collection: index it once, then answer structured queries against that index instantly. The output isn't a stream of bounding boxes — it's a clean, ranked list of occurrences with timestamps, confidence scores, and evidence.
 
-```
-Query: "blue truck"
-
-Occurrence 1
-Vehicle Class : Truck
-Attributes    : Blue
-Start Time    : 00:14.88
-End Time      : 00:15.84
-Duration      : 0.96 sec
-```
 
 ## What it actually does
 
-This is a full-stack **video retrieval system**, engineered as three independently testable layers rather than a single monolithic script. Upload a video, index it once, and query it in plain language from then on — every search returns precise appearance intervals, confidence scores, and a representative frame for the vehicle in question.
+This is a AI-powered video retrieval system, engineered as three independently testable layers rather than a single monolithic script. Upload a video, index it once, and query it in plain language from then on — every search returns precise appearance intervals, confidence scores, and a representative frame for the vehicle in question.
 
 The system is split into three independent layers so each can evolve on its own:
 
@@ -72,7 +33,7 @@ The system is split into three independent layers so each can evolve on its own:
 
 ## Key features
 
-- **Natural-language search** — query with phrases like `"red car"`, `"black truck"`, `"yellow bus"`, `"blue motorcycle"`, `"green bicycle"`
+- **Natural-language search** — query with phrases like "vehicle_color vehicle_type"
 - **Complete appearance intervals**, not isolated frame hits — brief occlusions and missed detections are bridged automatically
 - **Structured attribute matching** (`vehicle_class == X AND color == Y`) — explainable and debuggable, with no embedding-similarity guesswork
 - **Dedicated HSV color module** with an honest confidence score — visually ambiguous colors (white/silver/gray) are flagged rather than guessed
@@ -86,14 +47,7 @@ The system is split into three independent layers so each can evolve on its own:
 
 ## Architecture
 
-```
-┌──────────────┐        HTTP/REST        ┌──────────────┐        function calls       ┌───────────────────┐
-│              │ ───────────────────────▶ │              │ ───────────────────────────▶ │                    │
-│    React     │                          │   FastAPI    │                              │  Retrieval Engine  │
-│   Frontend   │ ◀─────────────────────── │   Backend    │ ◀─────────────────────────── │   (core/*)         │
-│              │      JSON + media        │              │       VehicleIndex           │                    │
-└──────────────┘                          └──────────────┘                              └───────────────────┘
-```
+![alt text](image.png)
 
 **Inside the engine**, indexing and querying are deliberately kept apart:
 
@@ -209,7 +163,7 @@ python main.py run --video input.mp4 --query "white car"
 1. **Upload** a video on the landing page (drag-and-drop or click to browse).
 2. Click **Run indexing** — this runs detection, tracking, and color extraction once, then shows you total detections/tracks/occurrences when it's done.
 3. You land in the **workspace**: a video player, a search bar (with example queries), and a results panel.
-4. Search something like `blue truck`. Only genuine matches show up — never a wall of every vehicle detected.
+4. Only genuine matches show up — never a wall of every vehicle detected.
 5. Click any result card to **jump the player** straight to that moment.
 
 ---
